@@ -298,3 +298,15 @@ button.cn[aria-expanded="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(-
 .sclr{font:13px var(--sans);background:none;border:0;color:var(--accent);cursor:pointer;padding:6px 4px}
 @media (prefers-color-scheme:dark){.fc[aria-pressed="true"]{background:oklch(0.30 0.06 250);border-color:oklch(0.62 0.13 250);color:oklch(0.90 0.05 250)}.fc[aria-pressed="true"] .n{color:oklch(0.80 0.06 250)}}
 @media (max-width:600px){.fg{flex-direction:column;gap:4px}.fl{padding-top:0;flex:none}.chips{gap:5px}.fc{font-size:12px;padding:6px 9px 6px 7px}}
+/* 「絞り込み」ボタン（押すと媒体・サイト・表示のボタンが広がる） */
+.sbar{display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap}
+.sbar input[type=search]{flex:1 1 auto;min-width:0}
+.fbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font:500 14px/1 var(--sans);padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.fbtn:hover{border-color:oklch(0.62 0.12 250)}
+.fbtn:focus-visible{outline:2px solid oklch(0.58 0.14 250);outline-offset:2px}
+.fbtn[aria-expanded="true"]{background:oklch(0.95 0.035 250);border-color:oklch(0.58 0.14 250);color:oklch(0.36 0.12 250)}
+.fbn{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:oklch(0.55 0.16 250);color:#fff;font-size:11px;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
+.filters{margin:10px 0 4px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.filters[hidden]{display:none}
+@media (prefers-color-scheme:dark){.fbtn[aria-expanded="true"]{background:oklch(0.30 0.06 250);border-color:oklch(0.62 0.13 250);color:oklch(0.90 0.05 250)}}
+@media (max-width:600px){.fbtn{padding:0 11px;font-size:13px}.filters{padding:10px}}

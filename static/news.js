@@ -121,6 +121,8 @@
     });
     res = base.filter(function (e) { return !cat || e.c === cat; });
     if (on('old')) res = res.slice().reverse();
+    var act = (cat ? 1 : 0) + sel.length + (on('newonly') ? 1 : 0) + (on('old') ? 1 : 0) + ($('sched') && !on('sched') ? 1 : 0);   // 初めの状態から変えた絞り込みの数
+    $('fbn').textContent = act; $('fbn').hidden = !act;
     $('count').textContent = res.length.toLocaleString() + (UP ? ' 作品' : ' 件') + ' / 全 ' + all.length.toLocaleString() + (UP ? ' 作品' : ' 件');
     render(false);
     try { history.replaceState(null, '', $('q').value ? '?q=' + encodeURIComponent($('q').value) : location.pathname); } catch (x) {}
@@ -151,4 +153,7 @@
     search();
   });
   $('more').addEventListener('click', function () { render(true); });
+  $('fbtn').addEventListener('click', function () {   // 折りたたんだ「絞り込み」ボタンから広げる
+    var open = $('filters').hidden; $('filters').hidden = !open; this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
 })();

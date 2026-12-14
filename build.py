@@ -70,24 +70,25 @@ UCATS = NCATS
 CK = '<span class="ck" aria-hidden="true"></span>'
 btns = lambda cats: ''.join(f'<button type="button" class="fc" data-c="{c}" aria-pressed="{"true" if not c else "false"}">{CK}{esc(t)}<span class="n"></span></button>' for c, t, h in cats)
 tog = lambda i, t, on=False: f'<button type="button" class="fc" id="{i}" aria-pressed="{"true" if on else "false"}">{CK}{esc(t)}</button>'
+FBTN = '<button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 3.5h12M4.5 8h7M7 12.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>絞り込み<span class="fbn" id="fbn" hidden></span></button>'
 def filters(cats, sites=False, sched=False, old=False):   # 絞り込みはすべて同じ形のボタン（媒体は1つ選ぶ、サイトと表示は複数選べる）
-    h = f'<div class="filters"><div class="fg"><span class="fl">媒体</span><div class="chips" id="seg" role="group" aria-label="媒体で絞り込む">{btns(cats)}</div></div>'
+    h = f'<div class="filters" id="filters" hidden><div class="fg"><span class="fl">媒体</span><div class="chips" id="seg" role="group" aria-label="媒体で絞り込む">{btns(cats)}</div></div>'
     if sites:
         h += f'<div class="fg"><span class="fl">サイト</span><div class="chips" id="sites" role="group" aria-label="サイトで絞り込む">' + ''.join(f'<button type="button" class="fc sc" data-s="{esc(x)}" aria-pressed="false">{CK}{esc(x)}<span class="n"></span></button>' for x in nsites) + '<button type="button" class="sclr" id="sclr" hidden>選択を外す</button></div></div>'
     h += '<div class="fg"><span class="fl">表示</span><div class="chips" id="opts" role="group" aria-label="表示の切り替え">' + (tog('sched', '日程も出す', True) if sched else '') + tog('newonly', '新規のアニメ化だけ') + (tog('old', '古い順') if old else '') + '</div></div></div>'
     return h
 SCRIPT = lambda mode: f'<script>window.NEWS="news.json?v={NEWS_V}";window.MODE="{mode}"</script><script src="news.js?v={NJS_V}"></script>'
-page('index.html', SITE, f'''<div class="sbar"><input type="search" id="q" placeholder="作品名・題名で検索"></div>
+page('index.html', SITE, f'''<div class="sbar"><input type="search" id="q" placeholder="作品名・題名で検索">{FBTN}</div>
 {filters(NCATS, sites=True, sched=True, old=True)}
 <div class="cbar"><p class="count" id="count"></p>{{ABOUT}}</div>
 <ul class="ulist" id="list"></ul>
 <button class="more" id="more" hidden>さらに表示</button>''', 'index.html', SCRIPT('news'))
-page('upcoming.html', '放送・公開前のアニメ', f'''<div class="sbar"><input type="search" id="q" placeholder="作品名・局名で検索"></div>
+page('upcoming.html', '放送・公開前のアニメ', f'''<div class="sbar"><input type="search" id="q" placeholder="作品名・局名で検索">{FBTN}</div>
 {filters(UCATS)}
 <div class="cbar"><p class="count" id="count"></p>{{ABOUT}}</div>
 <ul class="ulist" id="list"></ul>
 <button class="more" id="more" hidden>さらに表示</button>''', 'upcoming.html', SCRIPT('upcoming'))
-page('released.html', '放送・公開済みになったアニメ', f'''<div class="sbar"><input type="search" id="q" placeholder="作品名で検索"></div>
+page('released.html', '放送・公開済みになったアニメ', f'''<div class="sbar"><input type="search" id="q" placeholder="作品名で検索">{FBTN}</div>
 {filters(UCATS)}
 <div class="cbar"><p class="count" id="count"></p>{{ABOUT}}</div>
 <ul class="ulist" id="list"></ul>
