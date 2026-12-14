@@ -103,10 +103,11 @@
     shown = Math.min(shown + PAGE, res.length);
     $('more').hidden = shown >= res.length;
   }
+  function on(id) { var b = $(id); return !!b && b.getAttribute('aria-pressed') === 'true'; }
   function search() {
     var terms = $('q').value.split(/\s+/).map(norm).filter(Boolean);
     var sel = [].map.call(document.querySelectorAll('#sites .sc[aria-pressed="true"]'), function (b) { return b.getAttribute('data-s'); });
-    var newonly = $('newonly').checked, sch = !$('sched') || $('sched').checked;
+    var newonly = on('newonly'), sch = !$('sched') || on('sched');
     var pre = all.filter(function (e) {
       return (sch || e.k !== 's') && (!newonly || !e.q) && terms.every(function (t) { return e._t.indexOf(t) >= 0; });
     });
@@ -116,10 +117,10 @@
     var base = sel.length ? pre.filter(function (e) { return e._s.some(function (s) { return sel.indexOf(s) >= 0; }); }) : pre;
     var n = {}; base.forEach(function (e) { n[e.c] = (n[e.c] || 0) + 1; });
     [].forEach.call(document.querySelectorAll('#seg button'), function (b) {
-      var c = b.getAttribute('data-c'); b.querySelector('.n').textContent = ' ' + (c ? (n[c] || 0) : base.length);
+      var c = b.getAttribute('data-c'); b.querySelector('.n').textContent = (c ? (n[c] || 0) : base.length).toLocaleString();
     });
     res = base.filter(function (e) { return !cat || e.c === cat; });
-    if ($('old') && $('old').checked) res = res.slice().reverse();
+    if (on('old')) res = res.slice().reverse();
     $('count').textContent = res.length.toLocaleString() + (UP ? ' 作品' : ' 件') + ' / 全 ' + all.length.toLocaleString() + (UP ? ' 作品' : ' 件');
     render(false);
     try { history.replaceState(null, '', $('q').value ? '?q=' + encodeURIComponent($('q').value) : location.pathname); } catch (x) {}
@@ -138,11 +139,15 @@
     else b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     search();
   });
-  ['newonly', 'old', 'sched'].forEach(function (id) { if ($(id)) $(id).addEventListener('change', search); });
+  $('opts').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button.fc'); if (!b) return;
+    b.setAttribute('aria-pressed', on(b.id) ? 'false' : 'true');
+    search();
+  });
   $('seg').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
     cat = b.getAttribute('data-c');
-    [].forEach.call(document.querySelectorAll('#seg button'), function (x) { x.classList.toggle('on', x === b); });
+    [].forEach.call(document.querySelectorAll('#seg button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     search();
   });
   $('more').addEventListener('click', function () { render(true); });

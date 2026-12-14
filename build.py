@@ -67,25 +67,28 @@ _sn = Counter(s_ for e in NEWS['items'] for s_ in [e['s']] + [o[0] for o in e.ge
 nsites = [x for x in SITE_ORDER if x in _sn] + [x for x, _ in _sn.most_common() if x not in SITE_ORDER]
 NCATS = [('', 'すべて', 250), ('映画', '映画', 25), ('テレビ', 'テレビ', 250), ('その他', 'その他', 150), ('未定', '媒体未発表', 70)]
 UCATS = NCATS
-btns = lambda cats: ''.join(f'<button type="button" data-c="{c}" style="--h:{h}"{" class=on" if not c else ""}>{esc(t)}<span class="n"></span></button>' for c, t, h in cats)
+CK = '<span class="ck" aria-hidden="true"></span>'
+btns = lambda cats: ''.join(f'<button type="button" class="fc" data-c="{c}" aria-pressed="{"true" if not c else "false"}">{CK}{esc(t)}<span class="n"></span></button>' for c, t, h in cats)
+tog = lambda i, t, on=False: f'<button type="button" class="fc" id="{i}" aria-pressed="{"true" if on else "false"}">{CK}{esc(t)}</button>'
+def filters(cats, sites=False, sched=False, old=False):   # 絞り込みはすべて同じ形のボタン（媒体は1つ選ぶ、サイトと表示は複数選べる）
+    h = f'<div class="filters"><div class="fg"><span class="fl">媒体</span><div class="chips" id="seg" role="group" aria-label="媒体で絞り込む">{btns(cats)}</div></div>'
+    if sites:
+        h += f'<div class="fg"><span class="fl">サイト</span><div class="chips" id="sites" role="group" aria-label="サイトで絞り込む">' + ''.join(f'<button type="button" class="fc sc" data-s="{esc(x)}" aria-pressed="false">{CK}{esc(x)}<span class="n"></span></button>' for x in nsites) + '<button type="button" class="sclr" id="sclr" hidden>選択を外す</button></div></div>'
+    h += '<div class="fg"><span class="fl">表示</span><div class="chips" id="opts" role="group" aria-label="表示の切り替え">' + (tog('sched', '日程も出す', True) if sched else '') + tog('newonly', '新規のアニメ化だけ') + (tog('old', '古い順') if old else '') + '</div></div></div>'
+    return h
 SCRIPT = lambda mode: f'<script>window.NEWS="news.json?v={NEWS_V}";window.MODE="{mode}"</script><script src="news.js?v={NJS_V}"></script>'
-page('index.html', SITE, f'''<div class="seg" id="seg">{btns(NCATS)}</div>
-<div class="sbar"><input type="search" id="q" placeholder="作品名・題名で検索">
-</div>
-<div class="sites" id="sites" role="group" aria-label="サイトで絞り込む">{"".join(f'<button type="button" class="sc" data-s="{esc(x)}" aria-pressed="false"><span class="ck" aria-hidden="true"></span>{esc(x)}<span class="n"></span></button>' for x in nsites)}<button type="button" class="sclr" id="sclr" hidden>選択を外す</button></div>
-<div class="opts"><label><input type="checkbox" id="sched" checked> 日程も出す</label><label><input type="checkbox" id="newonly"> 新規だけ</label><label><input type="checkbox" id="old"> 古い順</label></div>
+page('index.html', SITE, f'''<div class="sbar"><input type="search" id="q" placeholder="作品名・題名で検索"></div>
+{filters(NCATS, sites=True, sched=True, old=True)}
 <div class="cbar"><p class="count" id="count"></p>{{ABOUT}}</div>
 <ul class="ulist" id="list"></ul>
 <button class="more" id="more" hidden>さらに表示</button>''', 'index.html', SCRIPT('news'))
-page('upcoming.html', '放送・公開前のアニメ', f'''<div class="seg" id="seg">{btns(UCATS)}</div>
-<div class="sbar"><input type="search" id="q" placeholder="作品名・局名で検索"></div>
-<div class="opts"><label><input type="checkbox" id="newonly"> 新規だけ</label></div>
+page('upcoming.html', '放送・公開前のアニメ', f'''<div class="sbar"><input type="search" id="q" placeholder="作品名・局名で検索"></div>
+{filters(UCATS)}
 <div class="cbar"><p class="count" id="count"></p>{{ABOUT}}</div>
 <ul class="ulist" id="list"></ul>
 <button class="more" id="more" hidden>さらに表示</button>''', 'upcoming.html', SCRIPT('upcoming'))
-page('released.html', '放送・公開済みになったアニメ', f'''<div class="seg" id="seg">{btns(UCATS)}</div>
-<div class="sbar"><input type="search" id="q" placeholder="作品名で検索"></div>
-<div class="opts"><label><input type="checkbox" id="newonly"> 新規だけ</label></div>
+page('released.html', '放送・公開済みになったアニメ', f'''<div class="sbar"><input type="search" id="q" placeholder="作品名で検索"></div>
+{filters(UCATS)}
 <div class="cbar"><p class="count" id="count"></p>{{ABOUT}}</div>
 <ul class="ulist" id="list"></ul>
 <button class="more" id="more" hidden>さらに表示</button>''', 'released.html', SCRIPT('released'))

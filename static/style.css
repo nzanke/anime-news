@@ -93,11 +93,6 @@ details.gh summary{cursor:pointer;color:var(--ai);font-weight:700}
 details.gh{margin-top:20px;font-size:13px}
 details.gh summary{cursor:pointer;color:var(--muted)}
 .warn,.msg{font-size:13px;color:#b4232c}
-#seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
-#seg button{font:inherit;font-size:12px;padding:3px 11px;border-radius:999px;border:0;cursor:pointer;color:oklch(.42 .12 var(--h));background:oklch(.95 .035 var(--h))}
-#seg button:hover{background:oklch(.9 .06 var(--h))}
-#seg button.on{color:#fff;background:oklch(.55 .14 var(--h));font-weight:600}
-@media (prefers-color-scheme:dark){#seg button{color:oklch(.85 .08 var(--h));background:oklch(.3 .05 var(--h))}}
 /* クレジット表（シーズン別スタッフ表・各話クレジット・アニメ映画スタッフ表） */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
 .tabs a{font-size:13px;padding:4px 12px;border-radius:999px;text-decoration:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
@@ -121,7 +116,6 @@ pre.out{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans);font
 .ctl select{max-width:100%}
 .cbtn{white-space:nowrap}
 /* 制作決定ニュース・放送・公開前のアニメ */
-#seg button .n{font-weight:400;opacity:.8;font-variant-numeric:tabular-nums}
 .jump{margin:10px 0 0;font-size:13px}
 .jump a{color:var(--accent);text-decoration:none}
 .jump a:hover{text-decoration:underline}
@@ -269,19 +263,6 @@ button.cn[aria-expanded="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(-
 .olist .os{margin-left:6px;font-size:11.5px;color:var(--muted);white-space:nowrap}
 .st:not(.nocn){overflow:visible;padding-right:3px}
 
-/* サイトの絞り込み（複数選べるボタン） */
-.sites{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;align-items:center}
-.sites .sc{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--sans);padding:7px 11px 7px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;transition:background .12s,border-color .12s,color .12s}
-.sites .sc:hover{border-color:oklch(0.62 0.12 250)}
-.sites .sc .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid oklch(0.70 0.02 250);box-sizing:border-box;flex:0 0 14px;position:relative}
-.sites .sc .n{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.sites .sc[aria-pressed="true"]{background:oklch(0.95 0.035 250);border-color:oklch(0.58 0.14 250);color:oklch(0.36 0.12 250)}
-.sites .sc[aria-pressed="true"] .ck{background:oklch(0.55 0.16 250);border-color:oklch(0.55 0.16 250)}
-.sites .sc[aria-pressed="true"] .ck::after{content:"";position:absolute;left:3.5px;top:1px;width:3px;height:6.5px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
-.sites .sc[aria-pressed="true"] .n{color:oklch(0.45 0.10 250)}
-.sites .sclr{font:13px var(--sans);background:none;border:0;color:var(--accent);cursor:pointer;padding:6px 4px}
-@media (prefers-color-scheme:dark){.sites .sc[aria-pressed="true"]{background:oklch(0.30 0.06 250);border-color:oklch(0.62 0.13 250);color:oklch(0.90 0.05 250)}.sites .sc[aria-pressed="true"] .n{color:oklch(0.80 0.06 250)}}
-@media (max-width:600px){.sites{gap:5px}.sites .sc{font-size:12px;padding:6px 9px 6px 7px}}
 
 /* 日付と媒体のアイコン：パソコンは横並び（今までどおり）、スマホは日付の下にアイコン */
 .dc{display:contents}
@@ -299,3 +280,21 @@ button.cn[aria-expanded="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(-
   .ur:not(.sr) .un{flex:1 1 0}
 }
 .sr .tags .tvl:first-child{margin-left:0}
+
+/* 絞り込み：媒体・サイト・表示をすべて同じ形のボタンで */
+.filters{display:grid;gap:8px;margin:12px 0 4px}
+.fg{display:flex;align-items:flex-start;gap:10px}
+.fl{flex:0 0 3.5em;font-size:12px;color:var(--muted);padding-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.fc{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--sans);padding:7px 11px 7px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.fc:hover{border-color:oklch(0.62 0.12 250)}
+.fc:focus-visible{outline:2px solid oklch(0.58 0.14 250);outline-offset:2px}
+.fc .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid oklch(0.70 0.02 250);box-sizing:border-box;flex:0 0 14px;position:relative}
+.fc .n{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fc[aria-pressed="true"]{background:oklch(0.95 0.035 250);border-color:oklch(0.58 0.14 250);color:oklch(0.36 0.12 250)}
+.fc[aria-pressed="true"] .ck{background:oklch(0.55 0.16 250);border-color:oklch(0.55 0.16 250)}
+.fc[aria-pressed="true"] .ck::after{content:"";position:absolute;left:3.5px;top:1px;width:3px;height:6.5px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.fc[aria-pressed="true"] .n{color:oklch(0.45 0.10 250)}
+.sclr{font:13px var(--sans);background:none;border:0;color:var(--accent);cursor:pointer;padding:6px 4px}
+@media (prefers-color-scheme:dark){.fc[aria-pressed="true"]{background:oklch(0.30 0.06 250);border-color:oklch(0.62 0.13 250);color:oklch(0.90 0.05 250)}.fc[aria-pressed="true"] .n{color:oklch(0.80 0.06 250)}}
+@media (max-width:600px){.fg{flex-direction:column;gap:4px}.fl{padding-top:0;flex:none}.chips{gap:5px}.fc{font-size:12px;padding:6px 9px 6px 7px}}
