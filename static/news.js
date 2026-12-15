@@ -71,7 +71,7 @@
     var os_ = (e.o || []).filter(function (o) { return o[2]; });
     var cn = os_.length ? '<button type="button" class="cn" aria-expanded="false" aria-label="同じ話題の記事 ' + (os_.length + 1) + '件を開く">' + (os_.length + 1) + '</button>' : '';
     var olist = os_.length ? '<ul class="olist" hidden>' + os_.map(function (o) {
-      return '<li><a href="' + esc(o[1]) + '" target="_blank" rel="noopener">' + esc(o[2]) + '</a><span class="os">' + esc(o[0]) + '</span></li>';
+      return '<li><a href="' + esc(o[1]) + '" target="_blank" rel="noopener">' + esc(o[2]) + '</a><span class="os">' + fav(o[0]) + '</span></li>';
     }).join('') + '</ul>' : '';
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(e.d || '');
     var dd = m ? +m[3] + '<small>' + WD[new Date(+m[1], +m[2] - 1, +m[3]).getDay()] + '</small>' : '<span class="dq">—</span>';
@@ -80,7 +80,7 @@
       '<span class="sb"><a class="un" href="' + esc(e.u) + '" target="_blank" rel="noopener">' + esc(e.t) + '</a>' +
       (e.k !== 's' && e.q ? '<span class="sq" title="続編・新作">続</span>' : '') +
       (sub ? '<span class="tags">' + sub + '</span>' : '') + olist + '</span>' +
-      '<span class="st' + (cn ? '' : ' nocn') + '"><span class="sn">' + esc(e.s) + '</span>' + cn + '</span></li>';
+      '<span class="st' + (cn ? '' : ' nocn') + '"><span class="sn">' + fav(e.s) + '</span>' + cn + '</span></li>';
   }
   document.addEventListener('click', function (ev) {   // 件数のボタン：同じ行の中の一覧を開閉する（行を描き直しても効くようにドキュメントに1つ）
     var b = ev.target.closest && ev.target.closest('button.cn'); if (!b) return;
@@ -102,6 +102,10 @@
     $('list').insertAdjacentHTML('beforeend', h);
     shown = Math.min(shown + PAGE, res.length);
     $('more').hidden = shown >= res.length;
+  }
+  var FAV = {'MANTANWEB': 'mantan', 'ナタリー': 'natalie', 'オリコン': 'oricon', 'アニメイトタイムズ': 'animatetimes', 'アニメ！アニメ！': 'animeanime'};
+  function fav(s) {   // サイト名の代わりにファビコン（名前は title と alt で）
+    return FAV[s] ? '<img class="fv" src="fav/' + FAV[s] + '.png" width="16" height="16" alt="' + esc(s) + '" title="' + esc(s) + '" loading="lazy">' : esc(s);
   }
   function on(id) { var b = $(id); return !!b && b.getAttribute('aria-pressed') === 'true'; }
   function search() {

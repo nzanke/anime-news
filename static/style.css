@@ -310,3 +310,16 @@ button.cn[aria-expanded="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(-
 .filters[hidden]{display:none}
 @media (prefers-color-scheme:dark){.fbtn[aria-expanded="true"]{background:oklch(0.30 0.06 250);border-color:oklch(0.62 0.13 250);color:oklch(0.90 0.05 250)}}
 @media (max-width:600px){.fbtn{padding:0 11px;font-size:13px}.filters{padding:10px}}
+
+/* サイト名の代わりのファビコン */
+.fv{width:16px;height:16px;border-radius:3px;vertical-align:-3px;flex:0 0 16px}
+.sr .st{display:flex;align-items:center;gap:6px;overflow:visible}
+.sr .st .sn{display:inline-flex}
+.st .cn{margin-left:0}
+.olist .os .fv{width:14px;height:14px;vertical-align:-2px}
+@media (max-width:600px){
+  .sr .st,.sr .st:not(.nocn){display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 auto;max-width:none;padding:0;margin:3px 0 0}
+  .sr .st .sn{display:inline-flex}
+}
+@media (min-width:601px){.sr .st .sn{order:2}}   /* パソコン：ファビコンを右端にそろえ、件数をその左に */
+@media (min-width:601px){.sr .st.nocn{padding-right:3px}}

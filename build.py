@@ -12,6 +12,7 @@ esc = lambda s: html.escape(str(s or ''))
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
 for f in ('style.css', 'news.js'): shutil.copy(D('static', f), OUT)
+shutil.copytree(D('static', 'fav'), os.path.join(OUT, 'fav'), dirs_exist_ok=True)   # 5サイトのファビコン
 open(os.path.join(OUT, '.nojekyll'), 'w').close()
 NEWS = json.load(open(D('data', 'news.json'), encoding='utf-8'))
 nj = json.dumps(NEWS, ensure_ascii=False, separators=(',', ':'))
@@ -70,11 +71,13 @@ UCATS = NCATS
 CK = '<span class="ck" aria-hidden="true"></span>'
 btns = lambda cats: ''.join(f'<button type="button" class="fc" data-c="{c}" aria-pressed="{"true" if not c else "false"}">{CK}{esc(t)}<span class="n"></span></button>' for c, t, h in cats)
 tog = lambda i, t, on=False: f'<button type="button" class="fc" id="{i}" aria-pressed="{"true" if on else "false"}">{CK}{esc(t)}</button>'
+FAV = {'MANTANWEB': 'mantan', 'ナタリー': 'natalie', 'オリコン': 'oricon', 'アニメイトタイムズ': 'animatetimes', 'アニメ！アニメ！': 'animeanime'}
+fav = lambda x: f'<img class="fv" src="fav/{FAV[x]}.png" alt="" width="16" height="16">' if x in FAV else ''
 FBTN = '<button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 3.5h12M4.5 8h7M7 12.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>絞り込み<span class="fbn" id="fbn" hidden></span></button>'
 def filters(cats, sites=False, sched=False, old=False):   # 絞り込みはすべて同じ形のボタン（媒体は1つ選ぶ、サイトと表示は複数選べる）
     h = f'<div class="filters" id="filters" hidden><div class="fg"><span class="fl">媒体</span><div class="chips" id="seg" role="group" aria-label="媒体で絞り込む">{btns(cats)}</div></div>'
     if sites:
-        h += f'<div class="fg"><span class="fl">サイト</span><div class="chips" id="sites" role="group" aria-label="サイトで絞り込む">' + ''.join(f'<button type="button" class="fc sc" data-s="{esc(x)}" aria-pressed="false">{CK}{esc(x)}<span class="n"></span></button>' for x in nsites) + '<button type="button" class="sclr" id="sclr" hidden>選択を外す</button></div></div>'
+        h += f'<div class="fg"><span class="fl">サイト</span><div class="chips" id="sites" role="group" aria-label="サイトで絞り込む">' + ''.join(f'<button type="button" class="fc sc" data-s="{esc(x)}" aria-pressed="false">{CK}{fav(x)}{esc(x)}<span class="n"></span></button>' for x in nsites) + '<button type="button" class="sclr" id="sclr" hidden>選択を外す</button></div></div>'
     h += '<div class="fg"><span class="fl">表示</span><div class="chips" id="opts" role="group" aria-label="表示の切り替え">' + (tog('sched', '日程も出す', True) if sched else '') + tog('newonly', '新規のアニメ化だけ') + (tog('old', '古い順') if old else '') + '</div></div></div>'
     return h
 SCRIPT = lambda mode: f'<script>window.NEWS="news.json?v={NEWS_V}";window.MODE="{mode}"</script><script src="news.js?v={NJS_V}"></script>'
